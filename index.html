@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学問のすゝめ英単語クイズ</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Helvetica Neue', sans-serif;
+      background: linear-gradient(to bottom right, #e0f7fa, #fff3e0);
+      color: #333;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #00796b;
+      margin-bottom: 30px;
+    }
+    .quiz-box {
+      background: #ffffffcc;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 500px;
+      margin: auto;
+    }
+    p {
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    input[type="radio"] {
+      margin-right: 8px;
+    }
+    button {
+      display: block;
+      margin: 30px auto 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #004d40;
+    }
+    #result {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      color: #d84315;
+    }
+  </style>
+</head>
+<body>
+  <h1>学問のすゝめ英単語クイズ</h1>
+  <div class="quiz-box">
+    <p>1. 「independence」の意味は？</p>
+    <label><input type="radio" name="q1" value="独立">独立</label><br>
+    <label><input type="radio" name="q1" value="自由">自由</label><br>
+    <label><input type="radio" name="q1" value="平等">平等</label><br>
+
+    <p>2. 「knowledge」の意味は？</p>
+    <label><input type="radio" name="q2" value="知識">知識</label><br>
+    <label><input type="radio" name="q2" value="努力">努力</label><br>
+    <label><input type="radio" name="q2" value="未来">未来</label><br>
+
+    <p>3. 「freedom」の意味は？</p>
+    <label><input type="radio" name="q3" value="自由">自由</label><br>
+    <label><input type="radio" name="q3" value="独立">独立</label><br>
+    <label><input type="radio" name="q3" value="社会">社会</label><br>
+
+    <p>4. 「society」の意味は？</p>
+    <label><input type="radio" name="q4" value="社会">社会</label><br>
+    <label><input type="radio" name="q4" value="未来">未来</label><br>
+    <label><input type="radio" name="q4" value="知識">知識</label><br>
+
+    <p>5. 「equality」の意味は？</p>
+    <label><input type="radio" name="q5" value="平等">平等</label><br>
+    <label><input type="radio" name="q5" value="努力">努力</label><br>
+    <label><input type="radio" name="q5" value="自由">自由</label><br>
+
+    <p>6. 「effort」の意味は？</p>
+    <label><input type="radio" name="q6" value="努力">努力</label><br>
+    <label><input type="radio" name="q6" value="独立">独立</label><br>
+    <label><input type="radio" name="q6" value="社会">社会</label><br>
+
+    <p>7. 「future」の意味は？</p>
+    <label><input type="radio" name="q7" value="未来">未来</label><br>
+    <label><input type="radio" name="q7" value="知識">知識</label><br>
+    <label><input type="radio" name="q7" value="平等">平等</label><br>
+
+    <button type="button" onclick="checkAnswers()">答える</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function checkAnswers() {
+      const correct = {
+        q1: "独立",
+        q2: "知識",
+        q3: "自由",
+        q4: "社会",
+        q5: "平等",
+        q6: "努力",
+        q7: "未来"
+      };
+      let score = 0;
+
+      for (let i = 1; i <= 7; i++) {
+        const answers = document.getElementsByName("q" + i);
+        let selected = "";
+        for (let j = 0; j < answers.length; j++) {
+          if (answers[j].checked) {
+            selected = answers[j].value;
+          }
+        }
+        if (selected === correct["q" + i]) {
+          score++;
+        }
+      }
+
+      const resultEl = document.getElementById("result");
+      resultEl.innerText = "あなたのスコアは " + score + " / 7 です！";
+
+      if (score === 7) {
+        resultEl.innerText += "\nIndependence grows through knowledge, freedom expands within society, equality demands effort, and together they shape the future.";
+      }
+    }
+  </script>
+</body>
+</html>
